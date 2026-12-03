@@ -1,0 +1,6 @@
+@IkeaCenter.GroceryMap.API_HostAddress = http://localhost:5095
+
+GET {{IkeaCenter.GroceryMap.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

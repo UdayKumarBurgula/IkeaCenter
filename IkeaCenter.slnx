@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Readme.md" />
+  </Folder>
+  <Project Path="IkeaCenter.GroceryMap.API/IkeaCenter.GroceryMap.API.csproj" />
+  <Project Path="IkeaCenter.GroceryMap.Application/IkeaCenter.GroceryMap.Application.csproj" />
+  <Project Path="IkeaCenter.GroceryMap.Domain/IkeaCenter.GroceryMap.Domain.csproj" />
+  <Project Path="IkeaCenter.GroceryMap.Infrastructure/IkeaCenter.GroceryMap.Infrastructure.csproj" />
+</Solution>
