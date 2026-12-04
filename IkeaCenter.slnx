@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Solution Items/">
+    <File Path="NuGet.Config" />
     <File Path="Readme.md" />
   </Folder>
   <Project Path="IkeaCenter.GroceryMap.API/IkeaCenter.GroceryMap.API.csproj" />

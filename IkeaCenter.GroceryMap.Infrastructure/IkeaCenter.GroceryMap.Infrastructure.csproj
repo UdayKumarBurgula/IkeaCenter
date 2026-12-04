@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\IkeaCenter.GroceryMap.Application\IkeaCenter.GroceryMap.Application.csproj" />
     <ProjectReference Include="..\IkeaCenter.GroceryMap.Domain\IkeaCenter.GroceryMap.Domain.csproj" />
   </ItemGroup>

@@ -1,33 +1,44 @@
-
 using IkeaCenter.GroceryMap.Application.Interfaces;
 using IkeaCenter.GroceryMap.Application.Services;
+using IkeaCenter.GroceryMap.Infrastructure.Persistence;
 using IkeaCenter.GroceryMap.Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Register controllers
+// Controllers
 builder.Services.AddControllers();
 
-// Register OpenAPI
+// OpenAPI
 builder.Services.AddOpenApi();
 
-// Register repositories
+// SQL Server and EF Core
+var connectionString = builder.Configuration
+    .GetConnectionString("GroceryMapConnection")
+    ?? throw new InvalidOperationException(
+        "GroceryMapConnection is not configured.");
+
+builder.Services.AddDbContext<GroceryMapDbContext>(
+    options => options.UseSqlServer(connectionString));
+
+// Existing Phase 1 repositories
 builder.Services.AddSingleton<
     IGroceryRepository, GroceryRepository>();
 
 builder.Services.AddSingleton<
     IShelfRepository, ShelfRepository>();
 
-// Register application services
+// Application service
 builder.Services.AddScoped<
     IGroceryMapService, GroceryMapService>();
 
-// Register health checks
+// Health checks
 builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
-// Configure OpenAPI and Swagger UI
+app.UseHttpsRedirection();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -41,12 +52,9 @@ if (app.Environment.IsDevelopment())
         options.RoutePrefix = "swagger";
     });
 
-    // Redirect root URL to Swagger
     app.MapGet("/", () => Results.Redirect("/swagger"))
-       .ExcludeFromDescription();
+        .ExcludeFromDescription();
 }
-
-app.UseHttpsRedirection();
 
 app.MapControllers();
 
