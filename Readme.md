@@ -9,7 +9,20 @@ Application	Domain
 Infrastructure	Application, Domain
 API	Application, Infrastructure
 
-2) Create the following tables in the database.
+2) The business hierarchy is:
+IkeaCenter
+ └── Warehouse
+      ├── Room 01
+      │    ├── Rack 01
+      │    │    ├── Shelf 01
+      │    │    └── Shelf 02
+      │    └── Rack 02
+      │         └── Shelf 01
+      └── Room 02
+           └── Rack 01
+                └── Shelf 01
+
+Create the following tables in the database.
 Shelves – sample data
 Id	RoomCode	RackCode	ShelfCode
 1	RM01	RK01	SH01
@@ -122,3 +135,6 @@ The given project `IkeaCenter.GroceryMap.Application` has no vulnerable packages
 The given project `IkeaCenter.GroceryMap.Domain` has no vulnerable packages given the current sources.
 The given project `IkeaCenter.GroceryMap.Infrastructure` has no vulnerable packages given the current sources.
 PM> 
+
+8) Manual tests from Visual studio 2026
+D:\CoreWebAPI\IkeaCenter\IkeaCenter.GroceryMap.API\IkeaCenter.GroceryMap.API.http

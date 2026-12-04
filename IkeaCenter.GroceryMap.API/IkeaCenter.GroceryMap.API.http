@@ -1,6 +1,88 @@
-@IkeaCenter.GroceryMap.API_HostAddress = http://localhost:5095
 
-GET {{IkeaCenter.GroceryMap.API_HostAddress}}/weatherforecast/
+@BaseUrl = https://localhost:7181
+
+### 1. Health check
+GET {{BaseUrl}}/health
+
+### 2. Get all groceries
+GET {{BaseUrl}}/api/grocerymap
 Accept: application/json
 
-###
+### 3. Get grocery by ID
+GET {{BaseUrl}}/api/grocerymap/1
+
+### 4. Get all shelves
+GET {{BaseUrl}}/api/grocerymap/shelves
+
+### 5. Search by grocery name
+GET {{BaseUrl}}/api/grocerymap?search=rice
+
+### 6. Search by grocery code
+GET {{BaseUrl}}/api/grocerymap?search=GR001
+
+### 7. Filter by room
+GET {{BaseUrl}}/api/grocerymap?roomCode=RM01
+
+### 8. Combined search and filter
+GET {{BaseUrl}}/api/grocerymap?search=rice&roomCode=RM01
+
+### 9. Add new grocery
+POST {{BaseUrl}}/api/grocerymap
+Content-Type: application/json
+
+{
+    "groceryCode": "GR006",
+    "groceryName": "Milk 1L",
+    "quantity": 25,
+    "shelfId": 2
+}
+
+### 10. Duplicate grocery code
+POST {{BaseUrl}}/api/grocerymap
+Content-Type: application/json
+
+{
+    "groceryCode": "GR001",
+    "groceryName": "Rice",
+    "quantity": 20,
+    "shelfId": 1
+}
+
+### 11. Invalid shelf
+POST {{BaseUrl}}/api/grocerymap
+Content-Type: application/json
+
+{
+    "groceryCode": "GR007",
+    "groceryName": "Butter",
+    "quantity": 10,
+    "shelfId": 999
+}
+
+### 12. Negative quantity
+POST {{BaseUrl}}/api/grocerymap
+Content-Type: application/json
+
+{
+    "groceryCode": "GR008",
+    "groceryName": "Milk",
+    "quantity": -10,
+    "shelfId": 1
+}
+
+### 13. Required field validation
+POST {{BaseUrl}}/api/grocerymap
+Content-Type: application/json
+
+{
+    "groceryCode": "GR009",
+    "groceryName": "",
+    "quantity": 10,
+    "shelfId": 1
+}
+
+### 14. Grocery not found
+GET {{BaseUrl}}/api/grocerymap/999
+
+### 15. OpenAPI document
+GET {{BaseUrl}}/openapi/v1.json
