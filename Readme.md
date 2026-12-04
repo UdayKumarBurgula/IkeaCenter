@@ -2,6 +2,9 @@
 Create a new solution named IkeaCenter.GroceryMap and add the following projects to it.
 ----------------------------------------------------------------------------------------
 
+----------------------------------------------------------------------
+Phase 1 - GroceryMap microservice using .NET 10 and Clean Architecture:
+
 1) Configure the following references.
 Project	Add references to
 Domain	None
@@ -138,3 +141,6 @@ PM>
 
 8) Manual tests from Visual studio 2026
 D:\CoreWebAPI\IkeaCenter\IkeaCenter.GroceryMap.API\IkeaCenter.GroceryMap.API.http
+
+Complete Phase 1 - GroceryMap microservice using .NET 10 and Clean Architecture
+---------------------------------------------------------------------------------
